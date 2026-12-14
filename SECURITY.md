@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-nginx-lua-waf-kit` receives security fixes.
+Only the latest release of `nginx-lua-waf-kit` receives security fixes.
 
 ## Reporting a vulnerability
 
