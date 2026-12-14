@@ -1,3 +1,4 @@
+# Managed centrally — edit the shared config, not this copy.
 name: ci
 
 on:
@@ -9,8 +10,13 @@ on:
 permissions:
   contents: read
 
-# Lint and secret scanning live in code-quality.yml and security.yml.
-# This workflow runs the tests — without it nothing here proves they pass.
+# Lint, formatting and secret scanning live in code-quality.yml and
+# security.yml. This workflow exists to RUN THE TESTS — without it nothing in
+# the repo proves they pass, and the CI badge is measuring lint.
+#
+# Language tiers (overlays/{go,python,node}) replace this file with a version
+# that sets up a toolchain. This base version drives the one-verb front door,
+# so it works for any repo whose Makefile wires up `test`.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -23,8 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - name: Install Lua
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.4
-
+      # Skips only in the template, whose `make test` fails by design.
+      # check-drift.sh is template-only, so this is true in every real repo.
+      # Step level, not job level: hashFiles needs the checkout above.
       - name: Test
+        if: hashFiles('check-drift.sh') == ''
         run: make test
