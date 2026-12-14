@@ -156,7 +156,8 @@ repos:
 
   # Lua. From the published image: pre-commit's own `language: lua` needs
   # luarocks on the runner, and the quality job only has Python. Declare the
-  # host's injected globals (ngx, core) in .luacheckrc or every one is a warning.
+  # host's injected globals (vim, ngx, core) in .luacheckrc or every one is a
+  # warning; the sync seeds one declaring `vim` where a repo has none.
   - repo: local
     hooks:
       - id: luacheck
