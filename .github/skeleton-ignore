@@ -3,3 +3,4 @@
 # Remove a line once the skeleton can express what the file does here.
 
 .github/workflows/code-quality.yml  # installs Lua and runs the test suite
+.github/dependabot.yml  # removed on purpose: version updates stopped, maintained as-is
